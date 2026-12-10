@@ -136,7 +136,10 @@ function DecisionConditionsSection({decision, model}:{decision:any, model: Visua
     return <>
         <div className="vjs-inspector-field-row" style={{justifyContent: 'space-between', alignItems: 'center', display:"flex"}}>
             <h4>Conditions</h4>
-            <button className="vjs-ai-button" onClick={() => addCondition(decision, model)} title="Add Condition">
+            <button className="vjs-ai-button" onClick={() => {
+                addCondition(decision, model);
+                model.clearSelection();
+            }} title="Add Condition">
                 Add Condition
             </button>
         </div>

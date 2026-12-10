@@ -14,6 +14,8 @@ const factories:Record<string, (o:ObjectData) => ObjectData> = {
  * Provide a nodeFactory, which is responsible for initializing datasets, and a port extractor function, which is responsible for locating ports on some node. The `decision` node type has ports, modelling each of the available decisions. The other node types do not.
  */
 const modelOptions:ModelOptions = {
+    modelLeftAttribute: "left",
+    modelTopAttribute: "top",
     nodeFactory:(_model:VisuallyJsModel, type:string, data:ObjectData, continueCallback:(d:ObjectData) => void, _abortCallback:() => void) => {
         const newData = factories[type] ? factories[type](data) : data
         continueCallback(newData)
@@ -22,7 +24,7 @@ const modelOptions:ModelOptions = {
     portExtractor:(o:ObjectData) => {
         return o.conditions || []
     },
-    portUpdater:(data:ObjectData, _nodeOrGroup:Node|Group, ports:Array<Port>):ObjectData => {
+    portUpdater:(data:ObjectData, _nodeOrGroup:Node|Group, portTypes:Array<Port>):ObjectData => {
         return Object.assign(data, {
             conditions:ports.map(p => p.data)
         })

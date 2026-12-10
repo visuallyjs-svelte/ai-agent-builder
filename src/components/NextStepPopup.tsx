@@ -1,7 +1,7 @@
-import {BrowserUIModel, Vertex, Surface} from "@visuallyjs/browser-ui"
+import {BrowserUIModel, Vertex, BrowserUI} from "@visuallyjs/browser-ui"
 import {addChild, replacePlaceholder} from "../model-operations";
 
-export default function NextStepPicker(props:{vertex:Vertex, model:BrowserUIModel, ui:Surface, hide:() => any, addAction:Function}){
+export default function NextStepPicker(props:{vertex:Vertex, model:BrowserUIModel, ui:BrowserUI, hide:() => any, addAction:Function}){
 
     const {model, vertex, addAction, hide} = props
 

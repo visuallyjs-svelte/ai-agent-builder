@@ -1,8 +1,7 @@
 import { SurfaceComponent, SurfaceProvider, SurfacePopup, MiniviewComponent, BackgroundComponent} from "@visuallyjs/browser-ui-react"
 
-import {VisuallyJsModel, Vertex, BrowserUIModel, Surface, Node} from "@visuallyjs/browser-ui"
-import getViewOptions from "./view-options";
-import renderOptions from "./render-options";
+import {VisuallyJsModel, Vertex, BrowserUIModel, Node, BrowserUI} from "@visuallyjs/browser-ui"
+import getRenderOptions from "./render-options";
 import modelOptions from "./model-options";
 import {useRef, useState, createContext, useEffect} from "react";
 import ActionBrowser from "./components/ActionBrowser";
@@ -66,7 +65,6 @@ export default function App({url}: {url: string}) {
     useEffect(() => {
         activePopupNodeIdRef.current = activePopupNodeId;
     }, [activePopupNodeId]);
-    const s = useRef<any>(null)
 
     function addAction(obj: Vertex, model: VisuallyJsModel) {
         setActionBrowserContext({
@@ -100,10 +98,14 @@ export default function App({url}: {url: string}) {
     return <PopupContext.Provider value={{ activePopupNodeId, setActivePopupNodeId, confirm, openActionBrowser }}>
         <div className="vjs-ai-agent-root">
             <SurfaceProvider>
-                <SurfaceComponent url={url} viewOptions={getViewOptions(selectTrigger, addSkill)} renderOptions={renderOptions} modelOptions={modelOptions} ref={s}>
+                <SurfaceComponent
+                    url={url}
+                    options={getRenderOptions(selectTrigger, addSkill)}
+                    modelOptions={modelOptions}
+                >
                     <ButtonBar/>
                     <SurfacePopup selector=".vjs-next-step-picker">
-                        {(vertex:Vertex, model:BrowserUIModel, ui:Surface, hide) => <NextStepPicker vertex={vertex} model={model} hide={hide}  ui={ui} addAction={addAction}/>}
+                        {(vertex:Vertex, model:BrowserUIModel, ui:BrowserUI, hide) => <NextStepPicker vertex={vertex} model={model} hide={hide}  ui={ui} addAction={addAction}/>}
                     </SurfacePopup>
                     <MiniviewComponent/>
                     <BackgroundComponent type="grid"/>

@@ -2,27 +2,27 @@ import { useSurface } from "@visuallyjs/browser-ui-react";
 import React, { useRef } from "react";
 
 export default function ButtonBar() {
-    const surface  = useSurface();
+    const diagram  = useSurface();
     const fileInputRef = useRef<HTMLInputElement>(null);
 
-    if (!surface) {
+    if (!diagram) {
         return null;
     }
 
     const zoomToFit = () => {
-        surface.zoomToFit();
+        diagram.zoomToFit();
     };
 
     const undo = () => {
-        surface.model.undo();
+        diagram.model.undo();
     };
 
     const redo = () => {
-        surface.model.redo();
+        diagram.model.redo();
     };
 
     const save = () => {
-        const data = surface.model.exportData();
+        const data = diagram.model.exportData();
         const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
@@ -44,8 +44,8 @@ export default function ButtonBar() {
                 const content = e.target?.result as string;
                 try {
                     const data = JSON.parse(content);
-                    surface.model.clear();
-                    surface.model.load({data});
+                    diagram.model.clear();
+                    diagram.model.load({data});
                 } catch (err) {
                     console.error("Failed to parse file", err);
                 }
@@ -57,13 +57,13 @@ export default function ButtonBar() {
     };
 
     const newWorkflow = () => {
-        surface.model.clear();
-        surface.model.addNode({
+        diagram.model.clear();
+        diagram.model.addNode({
             type: "trigger",
             name: "New Trigger",
             summary: "Configure this trigger"
         });
-        surface.zoomToFit();
+        diagram.zoomToFit();
     };
 
     return (
