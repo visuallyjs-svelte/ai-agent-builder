@@ -1,4 +1,4 @@
-import { ModelOptions, VisuallyJsModel, ObjectData, Port, Group, Node, EVENT_GRAPH_CLEARED } from "@visuallyjs/browser-ui"
+import { ModelOptions, VisuallyJsModel, ObjectData, Port, Group, Node } from "@visuallyjs/browser-ui"
 
 const factories:Record<string, (o:ObjectData) => ObjectData> = {
     "decision":(data:ObjectData) => Object.assign({
@@ -26,11 +26,8 @@ const modelOptions:ModelOptions = {
     },
     portUpdater:(data:ObjectData, _nodeOrGroup:Node|Group, portTypes:Array<Port>):ObjectData => {
         return Object.assign(data, {
-            conditions:ports.map(p => p.data)
+            conditions:portTypes.map(p => p.data)
         })
-    },
-    events:{
-        [EVENT_GRAPH_CLEARED]:(model:VisuallyJsModel) => console.log(model)
     }
 }
 

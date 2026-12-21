@@ -922,3 +922,5 @@
 .vjs-inspector-inactive {
     display:none;
 }
+
+.vjs-button-bar .vjs-controls { position: static; box-shadow: none; }

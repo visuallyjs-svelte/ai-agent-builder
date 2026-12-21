@@ -1,9 +1,9 @@
-# AI Agent Builder - VisuallyJs React
+# AI Agent Builder in Svelte
 
-An AI Agent Builder is a visual development platform that enables users to design, configure, and deploy autonomous or semi-autonomous AI agents. These builders typically provide a flowchart or node-based interface to define an agent's logic, tools, and interaction patterns with Large Language Models (LLMs).
+Build a workflow with triggers, provider actions and conditional branches.
 
-https://visuallyjs.com/demonstrations/ai-agent-builder
+Run `npm install` and `npm run dev` in this directory. Open the address printed by Vite. Run `npm run build` for a production build and `npm run preview` to serve it locally.
 
-## Screenshot
+Select a trigger and add actions or a decision from the next-step picker. Save downloads a workflow as JSON.
 
-![Screenshot](https://static.visuallyjs.com/img/app-card/ai-agent-builder-2400.png)
+See the [implementation guide](ABOUT.md) for the data model, source files and extension points.

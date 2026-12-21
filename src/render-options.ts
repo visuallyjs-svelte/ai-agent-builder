@@ -6,7 +6,7 @@ import {
     Node,
     VisuallyJsModel
 } from "@visuallyjs/browser-ui";
-import getViewOptions from "./view-options.tsx";
+import getViewOptions from "./view-options.js";
 
 const getRenderOptions = (selectTrigger:(obj:Node, model:VisuallyJsModel) => any, addSkill:(obj:Node, model:VisuallyJsModel) => any) => {
     const { vertices, edgeTypes } = getViewOptions(selectTrigger, addSkill)
@@ -21,12 +21,12 @@ const getRenderOptions = (selectTrigger:(obj:Node, model:VisuallyJsModel) => any
             }
         },
         zoomToFit:true,
-        
+
         layout:{
             type:HierarchyLayout.type,
             options:{ padding:{x:80, y:100 } }
         },
-        
+
         relayoutOnVertexRemove:true,
         relayoutOnEdgeConnect:true,
         relayoutOnResize:true,  // when a node changes size, run the layout again. we dont switch this on by default but with the hierarchy layout it can be a good idea.

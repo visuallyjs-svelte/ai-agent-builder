@@ -122,12 +122,14 @@ export function deleteCondition(obj:Node, conditionId:string, model:VisuallyJsMo
     deleteVertex(port, model)
 }
 
-export function addCondition(obj:Node,  model:VisuallyJsModel) {
+export function addCondition(obj:Node, model:VisuallyJsModel): string {
+    const id = uuid()
     model.transaction(() => {
-        const p = model.addPort(obj, {id:uuid(), label:"Condition"})
+        const p = model.addPort(obj, {id, label:"Condition"})
         const d1 = model.addNode({type:"placeholder"})
         model.addEdge({source: p, target: d1, data:{type:"placeholder"}})
     })
+    return id
 }
 
 export function setTrigger(obj:Node, model:VisuallyJsModel, trigger:any) {
