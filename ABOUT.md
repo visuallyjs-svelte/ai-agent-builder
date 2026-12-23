@@ -8,6 +8,8 @@ ready: true
 
 Visually design AI agent workflows with configurable triggers, actions from third-party providers, conditional branching, custom agent prompts and skills, automatic layout and a property inspector for configuring individual steps.
 
+> **For coding agents.** This guide explains how the starter works and where to make changes. If you already have it running, jump to [Architecture](#architecture).
+
 ## Architecture
 
 The workflow graph holds triggers, actions, decision ports and placeholders. App keeps the current picker request separate from the graph so one browser can handle trigger changes, new actions and agent skills.
